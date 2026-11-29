@@ -1,0 +1,150 @@
+/* ============================================================
+   Neman Technical Solutions — Design Tokens v1.0
+   «Петроль и терракота» · Образ реки: течение времени, информации, мысли
+   ============================================================ */
+
+:root {
+  /* --- Палитра: базовые --- */
+  --nts-petrol:        #172C2D;  /* глубокая вода — основной фон */
+  --nts-cream:         #EFE5D5;  /* туман / бумага — текст на тёмном */
+  --nts-sage:          #6C8983;  /* прибрежная дымка — вторичные элементы */
+  --nts-terracotta:    #AA6551;  /* единственный цвет действия (CTA) */
+  --nts-sand:          #C4AC80;  /* свет заката — тёплые детали */
+
+  /* --- Производные --- */
+  --nts-petrol-deep:   #0E1B1C;  /* футер, глубочайшие секции */
+  --nts-petrol-raise:  #20393B;  /* карточки на тёмном */
+  --nts-terracotta-hover: #C07A63;
+  --nts-cream-dim:     rgba(239, 229, 213, 0.62);
+  --nts-sage-line:     rgba(108, 137, 131, 0.30);
+
+  /* --- Градиенты (только «водные», вертикальные) --- */
+  --nts-grad-depth:    linear-gradient(180deg, var(--nts-petrol) 0%, var(--nts-petrol-deep) 100%);
+  --nts-grad-scrim:    linear-gradient(180deg, rgba(23,44,45,0) 0%, rgba(14,27,28,0.85) 100%);
+
+  /* --- Типографика --- */
+  --nts-font-display:  "Playfair Display", "Cormorant", "PT Serif", serif;
+  --nts-font-body:     "Manrope", "Inter", "PT Sans", sans-serif;
+
+  --nts-fs-display:    clamp(3rem, 7vw, 6rem);    /* герой */
+  --nts-fs-h2:         clamp(2.25rem, 4vw, 3rem);
+  --nts-fs-h3:         clamp(1.4rem, 2vw, 1.75rem);
+  --nts-fs-lead:       1.25rem;
+  --nts-fs-body:       1.0625rem;
+  --nts-fs-caption:    0.72rem;                   /* капс, трекинг .18em */
+
+  --nts-lh-display:    1.05;
+  --nts-lh-h:          1.15;
+  --nts-lh-body:       1.65;
+  --nts-tracking-caps: 0.18em;
+
+  /* --- Форма --- */
+  --nts-radius-card:   4px;
+  --nts-radius-btn:    2px;
+  --nts-line:          1px solid var(--nts-sage-line);
+  --nts-river-line:    1.5px solid var(--nts-sage); /* линия-река */
+
+  /* --- Моушн: принцип течения --- */
+  --nts-ease-flow:     cubic-bezier(0.22, 1, 0.36, 1);
+  --nts-dur-micro:     250ms;
+  --nts-dur-enter:     750ms;
+  --nts-dur-section:   1200ms;
+
+  /* --- Отступы (модуль 8) --- */
+  --nts-space-1: 8px;  --nts-space-2: 16px; --nts-space-3: 24px;
+  --nts-space-4: 40px; --nts-space-5: 64px; --nts-space-6: 104px;
+}
+
+/* --- Базовые правила --- */
+body {
+  background: var(--nts-petrol);
+  color: var(--nts-cream);
+  font-family: var(--nts-font-body);
+  font-size: var(--nts-fs-body);
+  line-height: var(--nts-lh-body);
+}
+
+h1, h2, h3, .display {
+  font-family: var(--nts-font-display);
+  font-weight: 400;
+  line-height: var(--nts-lh-h);
+}
+
+h1, .display { font-size: var(--nts-fs-display); line-height: var(--nts-lh-display); }
+h2 { font-size: var(--nts-fs-h2); }
+h3 { font-size: var(--nts-fs-h3); }
+
+h1 em, h2 em, .display em { font-style: italic; color: var(--nts-terracotta); }
+
+.caption, .eyebrow {
+  font-size: var(--nts-fs-caption);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--nts-tracking-caps);
+  color: var(--nts-sand);
+}
+
+/* --- Кнопки --- */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--nts-terracotta);
+  color: var(--nts-cream);
+  border: none; border-radius: var(--nts-radius-btn);
+  padding: 14px 26px;
+  font-size: 15px; letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background var(--nts-dur-micro) var(--nts-ease-flow);
+}
+.btn-primary::after { content: "→"; transition: transform var(--nts-dur-micro) var(--nts-ease-flow); }
+.btn-primary:hover { background: var(--nts-terracotta-hover); }
+.btn-primary:hover::after { transform: translateX(4px); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center;
+  background: transparent;
+  color: var(--nts-cream);
+  border: 1px solid var(--nts-sage);
+  border-radius: var(--nts-radius-btn);
+  padding: 14px 26px;
+  cursor: pointer;
+  transition: background var(--nts-dur-micro) var(--nts-ease-flow);
+}
+.btn-secondary:hover { background: var(--nts-petrol-raise); }
+
+/* --- Карточка --- */
+.card {
+  background: var(--nts-petrol-raise);
+  border-radius: var(--nts-radius-card);
+  border-top: var(--nts-line);
+  padding: var(--nts-space-4);
+  box-shadow: none;
+}
+
+/* --- Поле формы: линия-горизонт --- */
+.field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--nts-sage-line);
+  border-radius: 0;
+  color: var(--nts-cream);
+  padding: 12px 2px;
+  width: 100%;
+  transition: border-color var(--nts-dur-micro) var(--nts-ease-flow);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--nts-terracotta);
+}
+
+/* --- Появление по течению (скролл-ревил) --- */
+.flow-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--nts-dur-enter) var(--nts-ease-flow),
+    transform var(--nts-dur-enter) var(--nts-ease-flow);
+}
+.flow-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
