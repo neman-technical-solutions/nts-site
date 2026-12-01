@@ -216,13 +216,16 @@ footer .credit a { display: inline; padding: 0; border-bottom: 1px solid var(--n
 
 /* v1.0: видение, развёртывание, список источников, кнопка PDF */
 .side-lead { color: var(--nts-cream-dim); font-size: var(--nts-fs-lead); max-width: 48ch; }
-.vision { margin-top: var(--nts-space-5); padding-top: var(--nts-space-4); border-top: var(--nts-line); max-width: 72ch; }
-.vision-lead { font-family: var(--nts-font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; color: var(--nts-cream); }
-.vision details { margin-top: var(--nts-space-3); color: var(--nts-cream-dim); }
-.vision summary { cursor: pointer; color: var(--nts-terracotta); font-size: .9rem; letter-spacing: .04em; list-style: none; }
-.vision summary::after { content: " →"; }
-.vision details[open] summary::after { content: " ↑"; }
-.vision details p { margin-top: 1em; }
+/* --- Страница «Наше видение» --- */
+.vision-head { background: url("img/bg-neman-h.webp") 72% 45% / cover no-repeat; }
+.vision-head::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nts-petrol) 25%, rgba(23,44,45,.55) 100%); }
+.vision-head .river { z-index: 1; }
+.vision-page .narrow { font-size: 1.0625rem; }
+.vision-page .vision-lead { font-family: var(--nts-font-display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; color: var(--nts-petrol); margin-bottom: 1.2em; }
+.vision-page p { color: rgba(23,44,45,.86); }
+.vision-page .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: var(--nts-space-4); }
+.vision-page .btn-secondary { color: var(--nts-petrol); border-color: rgba(23,44,45,.4); }
+.vision-page .btn-secondary:hover { background: #fff8ee; }
 .wp-dl { margin-top: var(--nts-space-4); }
 .article .sources-list { font-size: .88rem; color: rgba(23,44,45,.7); padding-left: 1.1em; margin: 0 0 var(--nts-space-3); }
 .article .sources-list li { margin-bottom: .45em; }
