@@ -41,6 +41,31 @@ img, svg { display: block; max-width: 100%; }
 .river path { fill: none; stroke: var(--nts-sage); stroke-width: 1.5; stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: flow 2400ms var(--nts-ease-flow) 300ms forwards; opacity: .7; }
 .river path.thin { stroke-width: 1; opacity: .35; animation-delay: 700ms; }
 @keyframes flow { to { stroke-dashoffset: 0; } }
+/* --- Фон: Неман и Новый замок, Гродно (монохром в палитре NTS-DS-01) --- */
+/* горизонтальный элемент — излучина реки за героем; линия-река поверх */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("img/bg-neman-h.webp") 72% 40% / cover no-repeat;
+  opacity: .9;
+}
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--nts-grad-scrim); opacity: .55; }
+.hero .river { z-index: 1; }
+.hero .wrap { z-index: 2; }
+/* вертикальный элемент — замок на берегу у левого края секции «О компании» */
+#about { position: relative; overflow: hidden; }
+#about::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: min(42vw, 560px); pointer-events: none;
+  background: url("img/bg-neman-v.webp") left center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 45%, transparent 100%);
+  opacity: .6;
+}
+#about .wrap { position: relative; z-index: 1; }
+@media (max-width: 800px) {
+  .hero::before { background-position: 80% 30%; opacity: .45; }
+  #about::before { width: 100%; opacity: .28; }
+}
+
 @media (prefers-reduced-motion: reduce) { .river path { animation: none; stroke-dashoffset: 0; } .flow-reveal { opacity: 1; transform: none; } }
 
 /* --- Секции --- */
