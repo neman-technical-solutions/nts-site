@@ -168,6 +168,8 @@ footer h4 { font-family: var(--nts-font-display); font-weight: 400; color: var(-
 footer a { display: block; padding: 3px 0; }
 footer a:hover { color: var(--nts-cream); }
 footer .legal { grid-column: 1 / -1; margin-top: var(--nts-space-4); padding-top: 20px; border-top: var(--nts-line); font-size: .8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+footer .credit { grid-column: 1 / -1; font-size: .72rem; line-height: 1.5; color: var(--nts-cream-dim); opacity: .8; }
+footer .credit a { display: inline; padding: 0; border-bottom: 1px solid var(--nts-sage-line); }
 @media (max-width: 800px) { footer .wrap { grid-template-columns: 1fr 1fr; } }
 
 /* --- Страница «Научная основа» --- */
@@ -211,3 +213,17 @@ footer .legal { grid-column: 1 / -1; margin-top: var(--nts-space-4); padding-top
 .article-grid { display: grid; grid-template-columns: 220px 1fr; gap: 64px; width: min(1180px, 100% - 48px); margin: 0 auto; }
 .article-grid .narrow { width: min(760px, 100%); margin: 0; }
 @media (max-width: 960px) { .article-grid { grid-template-columns: 1fr; } .toc { display: none; } }
+
+/* v1.0: видение, развёртывание, список источников, кнопка PDF */
+.side-lead { color: var(--nts-cream-dim); font-size: var(--nts-fs-lead); max-width: 48ch; }
+.vision { margin-top: var(--nts-space-5); padding-top: var(--nts-space-4); border-top: var(--nts-line); max-width: 72ch; }
+.vision-lead { font-family: var(--nts-font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; color: var(--nts-cream); }
+.vision details { margin-top: var(--nts-space-3); color: var(--nts-cream-dim); }
+.vision summary { cursor: pointer; color: var(--nts-terracotta); font-size: .9rem; letter-spacing: .04em; list-style: none; }
+.vision summary::after { content: " →"; }
+.vision details[open] summary::after { content: " ↑"; }
+.vision details p { margin-top: 1em; }
+.wp-dl { margin-top: var(--nts-space-4); }
+.article .sources-list { font-size: .88rem; color: rgba(23,44,45,.7); padding-left: 1.1em; margin: 0 0 var(--nts-space-3); }
+.article .sources-list li { margin-bottom: .45em; }
+.article .sources-list a { color: var(--nts-terracotta); word-break: break-all; }
