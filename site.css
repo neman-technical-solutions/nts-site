@@ -250,3 +250,17 @@ section[id], .science { scroll-margin-top: 72px; }
 .more-text[open] { display: flex; flex-direction: column; }
 .more-text p { margin-top: 1em; }
 #vision h3 { font-family: var(--nts-font-display); font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--nts-petrol); margin: var(--nts-space-4) 0 0; }
+
+/* --- Форма «Сертификат» (NTS-FAB-MKT-02-P1) --- */
+.cert-form{margin-top:var(--nts-space-4);display:grid;gap:var(--nts-space-3);max-width:520px}
+.cert-form label{display:block}
+.cert-form label>span{display:block;font-size:var(--nts-fs-caption);font-weight:500;letter-spacing:var(--nts-tracking-caps);text-transform:uppercase;color:var(--nts-sage);margin-bottom:6px}
+.light .cert-form .field{color:var(--nts-petrol);border-bottom:1px solid rgba(23,44,45,.35);font-size:1.1rem;background:transparent}
+.light .cert-form .field::placeholder{color:rgba(23,44,45,.38)}
+.light .cert-form .field:focus{border-bottom-color:var(--nts-terracotta)}
+.cert-form .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.45;color:var(--nts-petrol);text-transform:none;letter-spacing:0}
+.cert-form .consent>span{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0}
+.cert-form .consent input{margin-top:5px;accent-color:var(--nts-terracotta);flex:none}
+.cert-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cert-form .form-note{min-height:1.4em;color:var(--nts-terracotta);margin:0}
+.cert-form .btn-primary{justify-self:start}
