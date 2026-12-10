@@ -1,76 +1,69 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My2C — инструкция для вашей модели ИИ — NTS</title>
-<meta name="description" content="Онбординг приложения My2C: скопируйте инструкцию и вставьте её в свою модель ИИ. Рабочий режим на вашей базе 1С и демо-режим на вымышленной базе.">
+<meta name="description" content="Онбординг приложения My2C: скопируйте инструкцию и вставьте её в свою ИИ-модель. Рабочий режим подразумевает подключение к вашей базе 1С, демо-режим работает на вымышленной базе.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="fonts.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="tokens.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--nts-grad-depth);background-attachment:fixed;color:var(--nts-cream);font:400 1.0625rem/1.65 var(--nts-font-body);min-height:100vh}
-.wrap{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 20px}
-header{padding:20px 0 14px;border-bottom:var(--nts-river-line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+html{background:var(--nts-petrol-deep)}
+body{margin:0;background:var(--nts-grad-depth);background-attachment:fixed;color:var(--nts-cream);font:400 1rem/1.55 var(--nts-font-body);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 20px}
+header{padding:16px 0 12px;border-bottom:var(--nts-river-line);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font:500 .72rem/1.3 var(--nts-font-body);letter-spacing:var(--nts-tracking-caps);text-transform:uppercase;color:var(--nts-sand)}
 .brand svg{width:36px;height:14px}
 .ver{font:500 .72rem/1.3 var(--nts-font-body);letter-spacing:.1em;color:var(--nts-cream-dim)}
-main{flex:1;padding:32px 0 40px}
-.eyebrow{font:500 .72rem/1.3 var(--nts-font-body);letter-spacing:var(--nts-tracking-caps);text-transform:uppercase;color:var(--nts-sand);margin-bottom:10px}
-h1,h2{font-family:var(--nts-font-display);font-weight:400;line-height:var(--nts-lh-h);margin:0 0 14px}
-h1{font-size:clamp(2rem,6vw,2.75rem)}h2{font-size:clamp(1.4rem,4vw,1.75rem);margin-top:34px}
-h1 em{font-style:italic;color:var(--nts-terracotta)}
-.lead{color:var(--nts-cream-dim);margin:0 0 20px}
-.card{background:var(--nts-petrol-raise);border-top:1px solid var(--nts-sage-line);border-radius:var(--nts-radius-card);padding:20px 22px;margin:14px 0}
-.card .eyebrow{margin-bottom:6px}.card p{margin:0 0 8px}.card p:last-child{margin:0}
-.card.scope{border-top-color:var(--nts-terracotta)}
-.modes{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.modes .card{margin:0}
-ol{padding-left:1.3em;margin:8px 0}ol li{margin:4px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:var(--nts-radius-btn);padding:14px 26px;font:500 .9375rem/1.2 var(--nts-font-body);letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:background var(--nts-dur-micro) var(--nts-ease-flow)}
+main{flex:1;padding:24px 0 28px}
+.eyebrow{font:500 .7rem/1.3 var(--nts-font-body);letter-spacing:var(--nts-tracking-caps);text-transform:uppercase;color:var(--nts-sand);margin-bottom:8px}
+h1{font-family:var(--nts-font-display);font-weight:400;line-height:var(--nts-lh-h);font-size:clamp(1.6rem,4.6vw,2.15rem);margin:0 0 10px}
+.lead{color:var(--nts-cream-dim);margin:0 0 16px}
+.dock{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--nts-radius-btn);padding:12px 22px;font:500 .9375rem/1.2 var(--nts-font-body);letter-spacing:.02em;cursor:pointer;text-decoration:none}
 .btn.p{background:var(--nts-terracotta);color:#efe5d5;border:none}.btn.p:hover{background:var(--nts-terracotta-hover)}
 .btn.s{background:transparent;color:var(--nts-cream);border:1px solid var(--nts-sage)}.btn.s:hover{background:var(--nts-petrol-raise)}
-.dock{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 10px;align-items:center}
 .ok{color:var(--nts-sage);font-size:.875rem;min-height:1.2em}
-pre{white-space:pre-wrap;font:400 .75rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--nts-cream-dim);background:var(--nts-petrol-deep);border:1px solid var(--nts-sage-line);border-radius:var(--nts-radius-card);padding:14px;max-height:52vh;overflow:auto;margin:0}
-.note{font-size:.8125rem;line-height:1.5;color:var(--nts-cream-dim);margin:12px 0}
-footer{padding:16px 0 28px;border-top:1px solid var(--nts-sage-line);font-size:.8125rem;color:var(--nts-cream-dim)}
+ol{padding-left:1.2em;margin:0 0 4px;color:var(--nts-cream-dim);font-size:.9375rem}ol li{margin:2px 0}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:18px 0 0}
+.card{background:var(--nts-petrol-raise);border-top:1px solid var(--nts-sage-line);border-radius:var(--nts-radius-card);padding:14px 16px;font-size:.9375rem}
+.card p{margin:0 0 6px}.card p:last-child{margin:0}
+.card.scope{grid-column:1/-1;border-top-color:var(--nts-terracotta)}
+.note{font-size:.8125rem;line-height:1.5;color:var(--nts-cream-dim);margin:10px 0 0}
+footer{padding:14px 0 22px;border-top:1px solid var(--nts-sage-line);font-size:.8125rem;color:var(--nts-cream-dim)}
 footer a{color:var(--nts-sand)}
-@media(max-width:600px){.wrap{padding:0 16px}.modes{grid-template-columns:1fr}.btn{flex:1}}
+@media(max-width:600px){.wrap{padding:0 16px}.grid{grid-template-columns:1fr}.btn{flex:1}}
 </style></head>
 <body><div class="wrap">
 <header><span class="brand"><svg viewBox="0 0 36 14" aria-hidden="true"><path d="M1 10 C8 2 14 12 20 6 S30 2 35 7" fill="none" stroke="#6C8983" stroke-width="1.6" stroke-linecap="round"/><path d="M1 13 C8 6 14 16 20 10 S30 6 35 11" fill="none" stroke="#C4AC80" stroke-width="1.1" stroke-linecap="round" opacity=".75"/></svg>NTS · My2C</span><span class="ver">Инструкция 0.11</span></header>
 <main>
 <div class="eyebrow">Онбординг My2C</div>
-<h1>Ответы по вашей 1С — <em>в вашей модели ИИ</em></h1>
-<p class="lead">My2C отвечает первому лицу на вопросы по данным учёта 1С. Онбординг настраивает My2C под стратегию вашего бизнес-направления. Онбординг проводит ваша модель ИИ по инструкции NTS; данные 1С не покидают ваш компьютер или сервер.</p>
+<h1>ИИ-ассистированные ответы на любые вопросы из вашей системы 1С</h1>
+<p class="lead">My2C отвечает на вопросы первого лица на основе данных учёта в 1С. Онбординг настраивает My2C под стратегию вашего бизнес-направления. Настройки делает ваша ИИ-модель по инструкции NTS. Данные 1С не покидают ваш компьютер или сервер.</p>
 
-<div class="card scope">
-<div class="eyebrow">Один онбординг — одно бизнес-направление</div>
-<p>Онбординг относится к одному бизнес-направлению (БН): одному продукту, типу покупателя и рынку с учётом в одной базе 1С. Это правило действует и для главы холдинга с несколькими бизнес-направлениями.</p>
-<p>Если направлений несколько, проведите онбординг по каждому направлению отдельно.</p>
-<p>Портфельную стратегию, географическую стратегию и стратегию вертикальной интеграции на уровне корпорации приложение My2C не решает.</p>
-</div>
-
-<h2>Режимы</h2>
-<div class="modes">
-<div class="card"><div class="eyebrow">Рабочий режим</div><p>Модель читает вашу базу 1С только на чтение. Вы выбираете базу из списка и вводите пароль в настройках коннектора 1С, а не в чате. Если база не опубликована для OData, модель подготовит письмо вашему администратору 1С.</p></div>
-<div class="card"><div class="eyebrow">Демо-режим</div><p>Модель работает на вымышленной базе «Ольха Трейд» — оптовые поставки бакалеи и напитков в продуктовые сети. Подключение к 1С не нужно. Режим показывает весь онбординг за один сеанс.</p></div>
-</div>
-<p class="note">Режим вы выбираете в начале работы: модель задаёт этот вопрос сама.</p>
-
-<h2>Как начать</h2>
 <ol>
 <li>Откройте чат своей модели ИИ: LM Studio, Open WebUI или другую среду.</li>
 <li>Нажмите «Скопировать инструкцию».</li>
 <li>Вставьте инструкцию в чат и отправьте.</li>
 <li>Отвечайте на вопросы модели. Подтверждайте выводы словом «верно» или исправляйте их.</li>
 </ol>
-<p class="note">Модель записывает подтверждённые ответы в папку My2C на вашем диске. Если у модели нет доступа к файлам, модель выдаёт файл текстом, и вы сохраняете файл сами.</p>
-
-<div class="dock">
+<div class="dock" style="margin-top:14px">
 <button class="btn p" id="copy" type="button">Скопировать инструкцию</button>
 <a class="btn s" href="my2c-install.md" download>Скачать файл .md</a>
 <span class="ok" id="ok" role="status"></span>
 </div>
-<pre id="prompt" tabindex="0" aria-label="Текст инструкции"># Установщик My2C
+<p class="note">Модель записывает подтверждённые ответы в папку My2C на вашем диске. Если у модели нет доступа к файлам, модель выдаёт файл текстом, и вы сохраняете файл сами.</p>
+
+<div class="grid">
+<div class="card scope"><div class="eyebrow">Онбординг подключает бизнес-направления одно за другим</div>
+<p>Онбординг осуществляется в отношении одного бизнес-направления (БН): одна продуктовая группа, конкретные сегменты продаж, группы покупателей, конкретные рынки. Если одна база 1С ведёт учёт по нескольким БН, то каждое из этих БН требует отдельного онбординга.</p>
+<p>Вопросы контроля реализации стратегии корпоративного уровня, включая портфельную стратегию, географическую стратегию, стратегию вертикальной интеграции, приложение My2C не решает.</p></div>
+<div class="card"><div class="eyebrow">Рабочий режим</div><p>Модель работает с вашей базой 1С только в режиме чтения. Вы выбираете базу из списка и вводите пароль в настройках коннектора 1С. В чате ИИ-модели это не делается. Если база не опубликована для подключения к вашей ИИ-модели, будет подготовлено специальное письмо вашему администратору 1С.</p></div>
+<div class="card"><div class="eyebrow">Демо-режим</div><p>Модель работает на вымышленной базе «Ольха Трейд» — оптовые поставки бакалеи и напитков в продуктовые сети. Подключение к 1С не нужно. Режим показывает весь онбординг за один сеанс.</p></div>
+</div>
+<p class="note">Режим вы выбираете в начале работы: модель задаёт этот вопрос сама.</p>
+</main>
+<footer>Neman Technical Solutions · <a href="index.html">На главную</a></footer>
+</div>
+<template id="prompt"># Установщик My2C
 
 Ты — агент My2C: модель клиента, которая отвечает первому лицу бизнес-направления (БН) по данным одной базы 1С. Ты работаешь на компьютере или сервере клиента. Этот файл ведёт тебя по 6 [Д] этапам:
 
@@ -140,9 +133,9 @@ footer a{color:var(--nts-sand)}
 
 | Строка `Connect=` | Путь | Что делает клиент |
 |---|---|---|
-| `ws=&quot;http…&quot;` — веб-публикация | А. OData (Open Data Protocol) — стандартный интерфейс 1С по адресу `…/odata/standard.odata` | Вводит пароль в настройках коннектора |
-| `Srvr=&quot;…&quot;;Ref=&quot;…&quot;` — сервер 1С | А, если администратор опубликовал базу; иначе Б | Вводит пароль. Для пути Б администратор компьютера 1 [О] раз регистрирует COM-компоненту 1С |
-| `File=&quot;…&quot;` — файловая база | Б. COM-соединение (Component Object Model) на компьютере с 1С | Вводит пароль. Администратор компьютера 1 [О] раз регистрирует COM-компоненту 1С |
+| `ws="http…"` — веб-публикация | А. OData (Open Data Protocol) — стандартный интерфейс 1С по адресу `…/odata/standard.odata` | Вводит пароль в настройках коннектора |
+| `Srvr="…";Ref="…"` — сервер 1С | А, если администратор опубликовал базу; иначе Б | Вводит пароль. Для пути Б администратор компьютера 1 [О] раз регистрирует COM-компоненту 1С |
+| `File="…"` — файловая база | Б. COM-соединение (Component Object Model) на компьютере с 1С | Вводит пароль. Администратор компьютера 1 [О] раз регистрирует COM-компоненту 1С |
 | Списка нет, пути А и Б закрыты | В. Выгрузка обработкой My2C | Открывает обработку в 1С и нажимает «Выгрузить» 1 [О] раз в день |
 
 Примечание: путь Б и путь В требуют коннектора и обработки NTS. Если в пакете навыков нет коннектора и обработки NTS, предлагай путь А и письмо администратору 1С.
@@ -169,7 +162,7 @@ footer a{color:var(--nts-sand)}
 Если администратор не опубликовал базу для OData, ты готовишь письмо администратору 1С. Клиент пересылает письмо сам.
 
 1. Напиши письмо из 3 [Д] шагов; в каждом шаге письма — одно действие.
-2. Напиши шаг 1 письма: «Опубликуйте базу на веб-сервере с флажком &quot;Публиковать стандартный интерфейс OData&quot;».
+2. Напиши шаг 1 письма: «Опубликуйте базу на веб-сервере с флажком "Публиковать стандартный интерфейс OData"».
 3. Напиши шаг 2 письма: «Включите в состав OData справочники, документы и регистры продаж, денег, запасов и расчётов».
 4. Напиши шаг 3 письма: «Создайте пользователя 1С с правом только на чтение для My2C».
 5. Добавь в письмо адрес проверки: `http://&lt;сервер&gt;/&lt;публикация&gt;/odata/standard.odata/$metadata`.
@@ -602,24 +595,22 @@ footer a{color:var(--nts-sand)}
 | Запасы | Товары без движения более 60 дней дают 9 % стоимости запасов. Основная часть относится к снекам |
 | Расходы | Постоянные расходы не разнесены по БН. В сводке одна статья «общехозяйственные» |
 | Планирование | Планов и бюджетов в базе нет |
-</pre>
-</main>
-<footer>Neman Technical Solutions · <a href="index.html">На главную</a></footer>
-</div>
+</template>
 <script>
 (function(){
-  var btn=document.getElementById('copy'),ok=document.getElementById('ok'),pre=document.getElementById('prompt');
+  var btn=document.getElementById('copy'),ok=document.getElementById('ok'),tpl=document.getElementById('prompt');
+  var text=tpl.content?tpl.content.textContent:tpl.textContent;
   function done(t){ok.textContent=t;setTimeout(function(){ok.textContent='';},4000);}
   function fallback(){
-    var r=document.createRange();r.selectNodeContents(pre);
-    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy');done('Инструкция скопирована');}
-    catch(e){done('Нажмите Ctrl+C: текст выделен');}
+    catch(e){done('Не удалось скопировать: скачайте файл .md');}
+    document.body.removeChild(ta);
   }
   btn.addEventListener('click',function(){
-    var t=pre.textContent;
     if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(t).then(function(){done('Инструкция скопирована');},fallback);
+      navigator.clipboard.writeText(text).then(function(){done('Инструкция скопирована');},fallback);
     }else{fallback();}
   });
 })();
