@@ -13,8 +13,6 @@ Generated files come from scripts in other repositories:
 | File | Source | Command |
 |---|---|---|
 | `index[-en].html`, `k1…k12[-en].html`, `videnie[-en].html`, `nauchnaya-osnova[-en].html`, `404.html`, `robots.txt` | `fab/06-site-mockup/build_site.py`, texts `content-ru.md`, `content-en.md`, NTS-FAB-SCI-02 | `python build_site.py --prod` |
-| `my2c-install.md`, prompt block in `my2c-anketa.html` | `NTS-FOA/my2c/build_install_bundle.py`, `NTS-FOA/my2c/build_site_page.py` | `python my2c/build_site_page.py <nts-site folder>` |
-| Layout and text of `my2c-anketa.html` | This repository; Igor edits it | — |
 
 1. Change the source text or script in its repository.
 2. Run the build command.

@@ -23,4 +23,4 @@ GitHub Actions (`.github/workflows/pages.yml`) публикует корень �
 Пункты прежнего раздела «Перед первой публикацией» о блоке «Опыт внедрения» и частях белой книги «Готовится» сняты: на страницах сайта таких блоков нет на 11.12.2026 [Д].
 
 ## Состав
-`index[-en].html`, `my2c-anketa.html`, `my2c-install.md`, `nauchnaya-osnova[-en].html`, `k1…k12[-en].html`, `404.html`, `tokens.css` (NTS-DS-01), `site.css`, `fonts.css` + `fonts/` (Manrope, Playfair Display — OFL, кириллица и латиница), `favicon.svg`, `robots.txt`, `.nojekyll`.
+`index[-en].html`, `nauchnaya-osnova[-en].html`, `k1…k12[-en].html`, `404.html`, `tokens.css` (NTS-DS-01), `site.css`, `fonts.css` + `fonts/` (Manrope, Playfair Display — OFL, кириллица и латиница), `favicon.svg`, `robots.txt`, `.nojekyll`.
